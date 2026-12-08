@@ -1,0 +1,14 @@
+name: Daily sync from upstream
+on:
+  schedule:
+    - cron: "0 6 * * *"   # every day 06:00 UTC
+  workflow_dispatch:       # lets you run it by hand
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh repo sync "$GITHUB_REPOSITORY" --branch main
+        env:
+          GH_TOKEN: ${{ github.token }}
